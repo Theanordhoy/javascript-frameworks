@@ -2,13 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
-// Kept to show how the formData object could be typed, but not used in this example since we don't send the data anywhere.
-// interface ContactFormData {
-//   name: string;
-//   subject: string;
-//   email: string;
-//   message: string;
-// }
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function ContactForm() {
   const [name, setName] = useState<string>("");
@@ -43,41 +37,39 @@ export function ContactForm() {
     setEmailError(null);
     setMessageError(null);
 
+    let hasError = false;
+
     if (!name.trim() || !subject.trim() || !email.trim() || !message.trim()) {
       setValidationError("Please fill in all required fields.");
-      return;
+      hasError = true;
     }
 
-    if (name.length < 3) {
+    if (name.trim().length < 3) {
       setNameError("Name must be at least 3 characters.");
-      return;
+      hasError = true;
     }
 
-    if (subject.length < 3) {
+    if (subject.trim().length < 3) {
       setSubjectError("Subject must be at least 3 characters.");
-      return;
+      hasError = true;
     }
 
-    if (!email.includes("@")) {
-      setEmailError("Please enter a valid email address. Include '@'.");
-      return;
+    if (!EMAIL_REGEX.test(email)) {
+      setEmailError("Please enter a valid email address. Include '@' and '.'.");
+      hasError = true;
     }
 
     if (message.length < 10) {
       setMessageError("Message must be at least 10 characters.");
+      hasError = true;
+    }
+
+    if (hasError) {
       return;
     }
 
-    // Kept to show how the formData object could be trimmed if the form was submitted to an API, but not used in this example since we don't send the data anywhere.
-    // const formData: ContactFormData = {
-    //   name: name.trim(),
-    //   subject: subject.trim(),
-    //   email: email.trim(),
-    //   message: message.trim(),
-    // };
-
     setSuccessMessage(
-      "Thank you for your message, we will get back to you as soon as possible!",
+      "Thank you for your message, we will get back to you as soon as possible!"
     );
 
     setName("");
