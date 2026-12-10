@@ -50,14 +50,14 @@ export default async function ProductsPage(props: {
             return (
               <li
                 key={product.id}
-                className="border border-gray-200 rounded-lg shadow-xl bg-white px-5 py-4"
+                className="w-full sm:w-80 border border-gray-200 rounded-lg shadow-xl bg-white px-5 py-4"
               >
                 <h2 className="mb-2 font-semibold">{product.title}</h2>
                 <div className="relative">
                   <img
                     src={product.image.url}
                     alt={product.image.alt || product.title}
-                    className="object-cover rounded-lg w-52 h-52"
+                    className="object-cover rounded-lg w-full h-52"
                   />
                   {product.discountedPrice !== product.price && (
                     <p className="absolute top-1 right-1 text-white font-semibold bg-red-800 p-1.5 rounded-lg">
