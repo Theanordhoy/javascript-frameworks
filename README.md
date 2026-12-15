@@ -14,7 +14,7 @@ This is a project buildt with Next.js, React, TypeScript using Tailwind CSS for 
 
 - React
 - TypeScript
-- Nest.js
+- Next.js
 - Tailwind CSS
 - ESLint
 
