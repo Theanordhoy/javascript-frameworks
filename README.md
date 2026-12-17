@@ -46,10 +46,9 @@ npm install
 npm run dev
 ```
 
-7. See the project:
+5. See the project:
 
 - Open [http://localhost:3000](http://localhost:3000) with your browser to see the site.
-
 
 ## **Contact**
 
